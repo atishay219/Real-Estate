@@ -120,7 +120,7 @@ export function BuildingScene() {
         </div>
       </div>
 
-      <div className="absolute bottom-6 left-6 z-30 hidden md:flex items-center gap-2">
+      <div className="absolute bottom-4 left-4 lg:left-6 z-30 hidden md:flex items-center gap-2">
         <button
           type="button"
           onClick={triggerCameraReset}

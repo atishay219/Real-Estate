@@ -29,31 +29,31 @@ export function HeroSection({ children }: HeroSectionProps) {
   const openBooking = usePropertyStore((s) => s.openBooking);
 
   return (
-    <section className="relative h-[100dvh] min-h-[600px] w-full overflow-hidden bg-charcoal pt-20">
+    <section className="relative h-[100dvh] min-h-[500px] w-full overflow-hidden bg-charcoal pt-20">
       <div className="absolute inset-0 z-0">
         <BuildingScene />
       </div>
 
       <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-charcoal/85 via-charcoal/25 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 z-10 bg-gradient-to-t from-charcoal to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 z-10 bg-gradient-to-t from-charcoal to-transparent" />
 
-      <div className="relative z-20 mx-auto flex h-full max-w-7xl flex-col justify-between px-4 sm:px-8 pt-6 pb-36 md:py-10 pointer-events-none">
-        <div className="my-auto max-w-sm lg:max-w-md pointer-events-auto">
-          <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-gold mb-2 sm:mb-3">
+      <div className="relative z-20 mx-auto flex h-full max-w-7xl flex-col justify-center px-4 sm:px-8 pb-36 md:pb-16 pointer-events-none">
+        <div className="max-w-sm lg:max-w-md pointer-events-auto">
+          <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-gold mb-2">
             Harbourfront District · Pre-Completion Showcase
           </p>
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[0.06em] text-ivory leading-[1.06]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-normal tracking-[0.06em] text-ivory leading-[1.06]">
             AURELLE RESIDENCES
           </h1>
-          <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-beige/90 font-light tracking-wide">
+          <p className="mt-2.5 sm:mt-3 text-sm sm:text-base lg:text-lg text-beige/90 font-light tracking-wide">
             Elevated Living. Redefined.
           </p>
-          <p className="mt-3 max-w-sm text-xs sm:text-sm text-ivory/75 leading-relaxed">
+          <p className="mt-2.5 max-w-sm text-xs sm:text-sm text-ivory/75 leading-relaxed">
             Drag to orbit, scroll to zoom, or click any floor on the twin
             towers to inspect residences.
           </p>
 
-          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+          <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
             <Button size="md" onClick={() => openBooking(null)}>
               Book a Viewing
             </Button>
@@ -66,13 +66,13 @@ export function HeroSection({ children }: HeroSectionProps) {
           </div>
         </div>
 
-        <div className="hidden md:flex items-center justify-center">
+        <div className="hidden md:flex absolute bottom-4 left-1/2 -translate-x-1/2 items-center justify-center">
           <a
             href="#about"
-            className="pointer-events-auto flex flex-col items-center gap-1.5 text-[10px] uppercase tracking-[0.3em] text-ivory/60 hover:text-gold transition-colors"
+            className="pointer-events-auto flex flex-col items-center gap-1 text-[10px] uppercase tracking-[0.28em] text-ivory/60 hover:text-gold transition-colors"
           >
             <span>Scroll to Discover</span>
-            <ChevronDown className="w-4 h-4 animate-bounce" />
+            <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
           </a>
         </div>
       </div>

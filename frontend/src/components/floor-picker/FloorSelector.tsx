@@ -27,24 +27,21 @@ export function FloorSelector() {
 
   return (
     <>
-      <aside className="hidden md:flex fixed right-4 lg:right-6 top-24 z-30 w-64 lg:w-72 max-h-[calc(100dvh-7rem)] flex-col rounded-sm border border-ivory/15 bg-charcoal/88 backdrop-blur-md shadow-2xl overflow-hidden pointer-events-auto">
-        <div className="shrink-0 border-b border-ivory/10 px-4 lg:px-5 py-3.5">
+      <aside className="hidden md:flex absolute right-4 lg:right-6 top-24 bottom-5 z-30 w-64 lg:w-72 flex-col rounded-sm border border-ivory/15 bg-charcoal/88 backdrop-blur-md shadow-2xl overflow-hidden pointer-events-auto">
+        <div className="shrink-0 border-b border-ivory/10 px-4 py-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[10px] uppercase tracking-[0.24em] text-gold flex items-center gap-1.5">
+            <span className="text-[10px] uppercase tracking-[0.22em] text-gold flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" />
               Floor Selector
             </span>
-            <span className="text-[10px] uppercase tracking-[0.16em] text-sage bg-sage/15 px-2 py-0.5 rounded-sm border border-sage/30 whitespace-nowrap">
+            <span className="text-[10px] uppercase tracking-[0.14em] text-sage bg-sage/15 px-2 py-0.5 rounded-sm border border-sage/30 whitespace-nowrap">
               {availableCount} Available
             </span>
           </div>
-          <h3 className="font-serif text-xl lg:text-2xl text-ivory mt-1.5">
+          <h3 className="font-serif text-xl text-ivory mt-1">
             {activeFloor.label}
           </h3>
-          <p className="text-xs text-gold-soft mt-0.5">{activeFloor.name}</p>
-          <p className="text-[11px] text-stone mt-1 leading-relaxed line-clamp-2">
-            {activeFloor.description}
-          </p>
+          <p className="text-xs text-gold-soft">{activeFloor.name}</p>
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto px-3 py-2 space-y-1">
@@ -58,13 +55,13 @@ export function FloorSelector() {
                 key={floor.id}
                 type="button"
                 onClick={() => setSelectedFloorId(floor.id)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-sm text-left transition-all cursor-pointer ${
+                className={`w-full flex items-center justify-between px-3 py-1.5 rounded-sm text-left transition-all cursor-pointer ${
                   isSelected
                     ? "bg-gold text-charcoal font-semibold"
                     : "text-ivory/80 hover:bg-ivory/5 hover:text-gold"
                 }`}
               >
-                <span className="text-[11px] tracking-[0.2em] uppercase">
+                <span className="text-[11px] tracking-[0.18em] uppercase">
                   {floor.label}
                 </span>
                 <span
@@ -79,7 +76,7 @@ export function FloorSelector() {
           })}
         </div>
 
-        <div className="shrink-0 border-t border-ivory/10 p-3.5 bg-charcoal-elevated/70">
+        <div className="shrink-0 border-t border-ivory/10 p-3 bg-charcoal-elevated/70">
           <Button
             size="md"
             variant="primary"
@@ -92,7 +89,7 @@ export function FloorSelector() {
         </div>
       </aside>
 
-      <div className="md:hidden fixed bottom-3 inset-x-3 z-30 rounded-sm border border-ivory/15 bg-charcoal/92 backdrop-blur-md p-3 pointer-events-auto shadow-2xl">
+      <div className="md:hidden absolute bottom-3 inset-x-3 z-30 rounded-sm border border-ivory/15 bg-charcoal/92 backdrop-blur-md p-3 pointer-events-auto shadow-2xl">
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="min-w-0">
             <p className="text-[10px] uppercase tracking-[0.2em] text-gold truncate">
