@@ -16,6 +16,11 @@ const FloorScene = dynamic(
   { ssr: false }
 );
 
+const PanoramaViewer = dynamic(
+  () => import("@/components/tour/PanoramaViewer").then((m) => m.PanoramaViewer),
+  { ssr: false }
+);
+
 const HIGHLIGHTS = [
   {
     icon: Building2,
@@ -58,6 +63,7 @@ export default function HomePage() {
       <Navbar />
       {activeView === "floor" && <FloorScene />}
       {activeView === "apartment" && <ApartmentDetails />}
+      {activeView === "tour" && <PanoramaViewer />}
 
       <main className="flex-1">
         <HeroSection />
