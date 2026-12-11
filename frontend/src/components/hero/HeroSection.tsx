@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { FloorSelector } from "@/components/floor-picker/FloorSelector";
 import { usePropertyStore } from "@/store/propertyStore";
 
 const BuildingScene = dynamic(
@@ -75,6 +76,8 @@ export function HeroSection({ children }: HeroSectionProps) {
           </a>
         </div>
       </div>
+
+      <FloorSelector />
 
       {children}
     </section>
