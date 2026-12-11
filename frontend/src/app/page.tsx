@@ -5,6 +5,7 @@ import { Building2, Compass, Layers, ShieldCheck, Sparkles, Trees } from "lucide
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/hero/HeroSection";
+import { ApartmentDetails } from "@/components/apartment/ApartmentDetails";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { BUILDING_INFO } from "@/data/building";
@@ -56,6 +57,7 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col bg-charcoal text-ivory">
       <Navbar />
       {activeView === "floor" && <FloorScene />}
+      {activeView === "apartment" && <ApartmentDetails />}
 
       <main className="flex-1">
         <HeroSection />
