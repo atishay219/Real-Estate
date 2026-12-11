@@ -1,6 +1,6 @@
 "use client";
 
-import { Html } from "@react-three/drei";
+import { Text } from "@react-three/drei";
 import type { Apartment } from "@/types/property";
 
 interface ApartmentMeshProps {
@@ -123,19 +123,17 @@ export function ApartmentMesh({
         />
       </mesh>
 
-      <Html position={[0, 1.35, 0]} center distanceFactor={16}>
-        <button
-          type="button"
-          onClick={onSelect}
-          className={`px-2.5 py-1 rounded-sm text-[10px] uppercase tracking-[0.2em] border whitespace-nowrap transition-all cursor-pointer ${
-            isSelected
-              ? "bg-gold text-charcoal border-gold font-semibold shadow-lg"
-              : "bg-charcoal/85 text-ivory border-ivory/25 hover:border-gold"
-          }`}
-        >
-          {apartment.unitCode}
-        </button>
-      </Html>
+      <Text
+        position={[0, 1.32, 0]}
+        fontSize={0.42}
+        color={isSelected ? "#e5c687" : "#f5f2eb"}
+        anchorX="center"
+        anchorY="middle"
+        outlineWidth={0.04}
+        outlineColor="#121417"
+      >
+        {apartment.unitCode}
+      </Text>
     </group>
   );
 }

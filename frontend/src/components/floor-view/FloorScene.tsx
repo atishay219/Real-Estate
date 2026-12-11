@@ -62,10 +62,15 @@ export function FloorScene() {
         </div>
 
         <div className="flex items-center gap-3">
-          <label className="text-[10px] uppercase tracking-[0.2em] text-stone hidden sm:inline">
+          <label
+            htmlFor="floor-switch-select"
+            className="text-[10px] uppercase tracking-[0.2em] text-stone hidden sm:inline"
+          >
             Switch Level
           </label>
           <select
+            id="floor-switch-select"
+            name="floorSwitch"
             value={selectedFloorId}
             onChange={(e) => {
               const nextFloorId = e.target.value;
