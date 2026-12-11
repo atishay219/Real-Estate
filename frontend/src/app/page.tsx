@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Building2, Compass, Layers, ShieldCheck, Sparkles, Trees } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -8,6 +9,11 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { BUILDING_INFO } from "@/data/building";
 import { usePropertyStore } from "@/store/propertyStore";
+
+const FloorScene = dynamic(
+  () => import("@/components/floor-view/FloorScene").then((m) => m.FloorScene),
+  { ssr: false }
+);
 
 const HIGHLIGHTS = [
   {
@@ -44,10 +50,12 @@ const HIGHLIGHTS = [
 
 export default function HomePage() {
   const openBooking = usePropertyStore((s) => s.openBooking);
+  const activeView = usePropertyStore((s) => s.activeView);
 
   return (
     <div className="min-h-screen flex flex-col bg-charcoal text-ivory">
       <Navbar />
+      {activeView === "floor" && <FloorScene />}
 
       <main className="flex-1">
         <HeroSection />
