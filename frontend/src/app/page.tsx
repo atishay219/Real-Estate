@@ -6,8 +6,10 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ApartmentDetails } from "@/components/apartment/ApartmentDetails";
+import { BookingForm } from "@/components/booking/BookingForm";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Modal } from "@/components/ui/Modal";
 import { BUILDING_INFO } from "@/data/building";
 import { usePropertyStore } from "@/store/propertyStore";
 
@@ -56,6 +58,8 @@ const HIGHLIGHTS = [
 
 export default function HomePage() {
   const openBooking = usePropertyStore((s) => s.openBooking);
+  const closeBooking = usePropertyStore((s) => s.closeBooking);
+  const isBookingOpen = usePropertyStore((s) => s.isBookingOpen);
   const activeView = usePropertyStore((s) => s.activeView);
 
   return (
@@ -64,6 +68,15 @@ export default function HomePage() {
       {activeView === "floor" && <FloorScene />}
       {activeView === "apartment" && <ApartmentDetails />}
       {activeView === "tour" && <PanoramaViewer />}
+
+      <Modal
+        isOpen={isBookingOpen}
+        onClose={closeBooking}
+        subtitle="Aurelle Residences · Private Advisory"
+        title="Book a Private Viewing"
+      >
+        <BookingForm />
+      </Modal>
 
       <main className="flex-1">
         <HeroSection />
