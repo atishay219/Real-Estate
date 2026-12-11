@@ -1,0 +1,20 @@
+export const BUILDING_INFO = {
+  name: "Aurelle Residences",
+  tagline: "Elevated Living. Redefined.",
+  location: "One Aurelle Boulevard, Harbourfront District",
+  completion: "Q4 2027",
+  totalFloors: 15,
+  totalTowers: 2,
+  totalResidences: 60,
+  architect: "Atelier Vance & Partners",
+  amenities: [
+    "Rooftop Infinity Sky Deck",
+    "Private Double-Height Lobby",
+    "Landscaped Botanical Courtyard",
+    "Resident Wellness & Thermal Spa",
+    "EV-Ready Underground Valet Parking",
+    "24/7 Concierge & Security",
+  ],
+  salesEmail: "concierge@aurelleresidences.com",
+  salesPhone: "+1 (212) 555-0194",
+};
