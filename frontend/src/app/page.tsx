@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Building2, Compass, Layers, ShieldCheck, Sparkles, Trees } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { LoadingScreen } from "@/components/layout/LoadingScreen";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ApartmentDetails } from "@/components/apartment/ApartmentDetails";
 import { BookingForm } from "@/components/booking/BookingForm";
@@ -64,6 +65,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-charcoal text-ivory">
+      <LoadingScreen />
       <Navbar />
       {activeView === "floor" && <FloorScene />}
       {activeView === "apartment" && <ApartmentDetails />}
