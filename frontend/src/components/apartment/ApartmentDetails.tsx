@@ -43,10 +43,11 @@ export function ApartmentDetails() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
           <Button
             size="sm"
             variant="secondary"
+            className="flex-1 sm:flex-none"
             onClick={() => setActiveView("tour")}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -55,6 +56,7 @@ export function ApartmentDetails() {
           <Button
             size="sm"
             variant="primary"
+            className="flex-1 sm:flex-none"
             disabled={!isAvailable}
             onClick={() => openBooking(apartment.id)}
           >

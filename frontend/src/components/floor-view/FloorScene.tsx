@@ -89,81 +89,83 @@ export function FloorScene() {
         </div>
       </div>
 
-      <div className="relative flex-1 overflow-hidden">
-        <Canvas
-          shadows
-          dpr={[1, 2]}
-          camera={{ position: [0, 14, 11], fov: 40 }}
-          gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
-        >
-          <color attach="background" args={["#12151a"]} />
-          <ambientLight intensity={0.65} />
-          <directionalLight
-            castShadow
-            position={[10, 18, 10]}
-            intensity={1.6}
-            shadow-mapSize={[1024, 1024]}
-          />
+      <div className="relative flex-1 flex flex-col md:block overflow-hidden">
+        <div className="relative flex-1 min-h-[260px] md:h-full">
+          <Canvas
+            shadows
+            dpr={[1, 2]}
+            camera={{ position: [0, 14, 11], fov: 40 }}
+            gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
+          >
+            <color attach="background" args={["#12151a"]} />
+            <ambientLight intensity={0.65} />
+            <directionalLight
+              castShadow
+              position={[10, 18, 10]}
+              intensity={1.6}
+              shadow-mapSize={[1024, 1024]}
+            />
 
-          <group>
-            <mesh position={[0, -0.05, 0]} receiveShadow>
-              <boxGeometry args={[15.2, 0.1, 11.4]} />
-              <meshStandardMaterial color="#1d2128" roughness={0.85} />
-            </mesh>
+            <group>
+              <mesh position={[0, -0.05, 0]} receiveShadow>
+                <boxGeometry args={[15.2, 0.1, 11.4]} />
+                <meshStandardMaterial color="#1d2128" roughness={0.85} />
+              </mesh>
 
-            <mesh position={[0, 0.14, 0]} receiveShadow>
-              <boxGeometry args={[2.2, 0.28, 9.8]} />
-              <meshStandardMaterial color="#2c313a" roughness={0.65} />
-            </mesh>
-            <mesh position={[0, 0.35, 0]} castShadow receiveShadow>
-              <boxGeometry args={[1.6, 0.5, 2.2]} />
-              <meshStandardMaterial color="#b3945b" roughness={0.4} metalness={0.5} />
-            </mesh>
+              <mesh position={[0, 0.14, 0]} receiveShadow>
+                <boxGeometry args={[2.2, 0.28, 9.8]} />
+                <meshStandardMaterial color="#2c313a" roughness={0.65} />
+              </mesh>
+              <mesh position={[0, 0.35, 0]} castShadow receiveShadow>
+                <boxGeometry args={[1.6, 0.5, 2.2]} />
+                <meshStandardMaterial color="#b3945b" roughness={0.4} metalness={0.5} />
+              </mesh>
 
-            {apartments.map((apt) => {
-              const layout = UNIT_LAYOUTS[apt.unitSlot];
-              return (
-                <ApartmentMesh
-                  key={apt.id}
-                  apartment={apt}
-                  position={layout.pos}
-                  size={layout.size}
-                  balconySide={layout.balcony}
-                  isSelected={activeApartment?.id === apt.id}
-                  isHovered={hoveredApartmentId === apt.id}
-                  onSelect={() => setSelectedApartmentId(apt.id)}
-                  onHoverChange={(hovered) =>
-                    setHoveredApartmentId(hovered ? apt.id : null)
-                  }
-                />
-              );
-            })}
-          </group>
+              {apartments.map((apt) => {
+                const layout = UNIT_LAYOUTS[apt.unitSlot];
+                return (
+                  <ApartmentMesh
+                    key={apt.id}
+                    apartment={apt}
+                    position={layout.pos}
+                    size={layout.size}
+                    balconySide={layout.balcony}
+                    isSelected={activeApartment?.id === apt.id}
+                    isHovered={hoveredApartmentId === apt.id}
+                    onSelect={() => setSelectedApartmentId(apt.id)}
+                    onHoverChange={(hovered) =>
+                      setHoveredApartmentId(hovered ? apt.id : null)
+                    }
+                  />
+                );
+              })}
+            </group>
 
-          <OrbitControls
-            enableDamping
-            dampingFactor={0.06}
-            minDistance={9}
-            maxDistance={24}
-            minPolarAngle={0.15}
-            maxPolarAngle={Math.PI / 2.35}
-          />
-        </Canvas>
+            <OrbitControls
+              enableDamping
+              dampingFactor={0.06}
+              minDistance={9}
+              maxDistance={24}
+              minPolarAngle={0.15}
+              maxPolarAngle={Math.PI / 2.35}
+            />
+          </Canvas>
 
-        <div className="pointer-events-none absolute top-4 left-4 sm:left-8 flex flex-wrap gap-3 text-[10px] uppercase tracking-[0.2em]">
-          <span className="bg-charcoal/85 border border-ivory/15 px-3 py-1.5 rounded-sm text-ivory/80 flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#4f6457]" /> Available
-          </span>
-          <span className="bg-charcoal/85 border border-ivory/15 px-3 py-1.5 rounded-sm text-ivory/80 flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#b58b4c]" /> Reserved
-          </span>
-          <span className="bg-charcoal/85 border border-ivory/15 px-3 py-1.5 rounded-sm text-ivory/80 flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#343942]" /> Sold
-          </span>
+          <div className="pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-8 flex flex-wrap gap-2 text-[9px] sm:text-[10px] uppercase tracking-[0.18em]">
+            <span className="bg-charcoal/85 border border-ivory/15 px-2.5 py-1 rounded-sm text-ivory/80 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#4f6457]" /> Available
+            </span>
+            <span className="bg-charcoal/85 border border-ivory/15 px-2.5 py-1 rounded-sm text-ivory/80 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#b58b4c]" /> Reserved
+            </span>
+            <span className="bg-charcoal/85 border border-ivory/15 px-2.5 py-1 rounded-sm text-ivory/80 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#343942]" /> Sold
+            </span>
+          </div>
         </div>
 
         {activeApartment && (
-          <div className="absolute bottom-4 right-4 sm:bottom-8 sm:right-8 left-4 sm:left-auto z-20">
+          <div className="shrink-0 p-3 bg-charcoal border-t border-ivory/10 max-h-[46dvh] overflow-y-auto md:border-t-0 md:bg-transparent md:p-0 md:max-h-[calc(100dvh-7rem)] md:absolute md:bottom-6 md:right-6 z-20">
             <ApartmentInfoCard
               apartment={activeApartment}
               onViewApartment={() => {

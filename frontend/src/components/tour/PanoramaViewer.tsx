@@ -92,7 +92,7 @@ export function PanoramaViewer() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <RoomTabs activeRoomId={activeRoomId} onSelectRoom={handleRoomSwitch} />
           {apartment && (
             <Button
@@ -100,7 +100,7 @@ export function PanoramaViewer() {
               variant="primary"
               disabled={!isAvailable}
               onClick={() => openBooking(apartment.id)}
-              className="hidden md:inline-flex"
+              className="w-full sm:w-auto"
             >
               <Calendar className="w-3.5 h-3.5" />
               {isAvailable ? "Book a Viewing" : apartment.status}
@@ -133,33 +133,35 @@ export function PanoramaViewer() {
           </Canvas>
         </div>
 
-        <div className="pointer-events-none absolute bottom-6 left-4 sm:left-8 max-w-md rounded-sm border border-ivory/15 bg-charcoal/80 px-5 py-4 backdrop-blur-md">
-          <p className="text-[10px] uppercase tracking-[0.24em] text-gold flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5" />
-            Drag to Look Around · Scroll to Zoom
-          </p>
-          <p className="mt-1.5 text-xs text-ivory/85 leading-relaxed">
-            {activeRoom.subtitle}
-          </p>
-        </div>
+        <div className="pointer-events-none absolute bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-8 flex items-end justify-between gap-3 z-20">
+          <div className="max-w-md min-w-0 rounded-sm border border-ivory/15 bg-charcoal/85 px-4 py-3 sm:px-5 sm:py-4 backdrop-blur-md">
+            <p className="text-[10px] uppercase tracking-[0.22em] text-gold flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">Drag to Look · Scroll to Zoom</span>
+            </p>
+            <p className="mt-1 text-xs text-ivory/85 leading-relaxed hidden sm:block">
+              {activeRoom.subtitle}
+            </p>
+          </div>
 
-        <div className="absolute bottom-6 right-4 sm:right-8 flex items-center gap-2 z-20">
-          <button
-            type="button"
-            aria-label="Zoom out"
-            onClick={() => setFov((prev) => Math.min(88, prev + 8))}
-            className="p-2.5 rounded-sm border border-ivory/20 bg-charcoal/85 text-ivory hover:border-gold hover:text-gold transition-colors cursor-pointer"
-          >
-            <ZoomOut className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="Zoom in"
-            onClick={() => setFov((prev) => Math.max(42, prev - 8))}
-            className="p-2.5 rounded-sm border border-ivory/20 bg-charcoal/85 text-ivory hover:border-gold hover:text-gold transition-colors cursor-pointer"
-          >
-            <ZoomIn className="w-4 h-4" />
-          </button>
+          <div className="pointer-events-auto shrink-0 flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Zoom out"
+              onClick={() => setFov((prev) => Math.min(88, prev + 8))}
+              className="p-2.5 rounded-sm border border-ivory/20 bg-charcoal/85 text-ivory hover:border-gold hover:text-gold transition-colors cursor-pointer"
+            >
+              <ZoomOut className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="Zoom in"
+              onClick={() => setFov((prev) => Math.max(42, prev - 8))}
+              className="p-2.5 rounded-sm border border-ivory/20 bg-charcoal/85 text-ivory hover:border-gold hover:text-gold transition-colors cursor-pointer"
+            >
+              <ZoomIn className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

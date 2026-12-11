@@ -90,6 +90,36 @@ export function BuildingScene() {
         <CameraRig controlsRef={controlsRef} />
       </Canvas>
 
+      <div className="absolute top-24 right-3 z-30 flex md:hidden items-center gap-1.5">
+        <button
+          type="button"
+          aria-label="Reset camera"
+          onClick={triggerCameraReset}
+          className="inline-flex items-center justify-center rounded-sm border border-ivory/20 bg-charcoal/85 p-2 text-ivory/85 backdrop-blur-md hover:border-gold hover:text-gold transition-colors cursor-pointer"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+        </button>
+        <div className="inline-flex items-center rounded-sm border border-ivory/20 bg-charcoal/85 p-0.5 backdrop-blur-md">
+          {modes.map((m) => {
+            const Icon = m.icon;
+            const active = lightingMode === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                aria-label={m.label}
+                onClick={() => setLightingMode(m.id)}
+                className={`p-1.5 rounded-sm transition-colors cursor-pointer ${
+                  active ? "bg-gold text-charcoal" : "text-ivory/80"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="absolute bottom-6 left-6 z-30 hidden md:flex items-center gap-2">
         <button
           type="button"
