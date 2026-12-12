@@ -37,7 +37,8 @@ export async function verifySmtpConnection(): Promise<{
     const transporter = getTransporter();
     await transporter.verify();
     return { configured: true, verified: true };
-  } catch {
+  } catch (err) {
+    console.error("SMTP verify failed:", err);
     return { configured: true, verified: false };
   }
 }
