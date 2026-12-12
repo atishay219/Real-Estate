@@ -62,7 +62,7 @@ Next.js Frontend (Vercel)
 │       │   ├── hero/              # HeroSection, BuildingScene, BuildingModel, LightingController
 │       │   ├── layout/            # Navbar, Footer, LoadingScreen
 │       │   ├── tour/              # PanoramaViewer, RoomTabs
-│       │   └── ui/                # Button, Card, Modal
+│       │   └── ui/                # Button, Card, Modal, WebGLErrorBoundary
 │       ├── data/                  # building.ts, floors.ts, apartments.ts, rooms.ts
 │       ├── lib/                   # api.ts, validation.ts
 │       ├── store/                 # propertyStore.ts (Zustand)
@@ -122,10 +122,13 @@ SMTP_PORT=465
 SMTP_SECURE=true
 SMTP_USER=your_email@gmail.com
 SMTP_PASS=your_gmail_app_password
+SMTP_FROM=your_verified_sender@gmail.com
 SALES_EMAIL=your_email@gmail.com
 FRONTEND_URL=http://localhost:3000
 PORT=3001
 ```
+
+> **Note:** `SMTP_FROM` is optional and defaults to `SMTP_USER`. It is useful when using an SMTP relay like **Brevo** where `SMTP_USER` is a relay login rather than your verified sender email.
 
 ### Setting Up a Gmail App Password
 
@@ -164,9 +167,10 @@ NEXT_PUBLIC_API_URL=http://localhost:3001
 
 ## Deployment
 
-### Backend (Render / Railway / Fly.io)
-1. Deploy the `backend/` directory using a Bun runtime (`bun install && bun run start`).
-2. Set all `SMTP_*`, `SALES_EMAIL`, `FRONTEND_URL` (your Vercel domain), and `PORT` environment variables in the hosting dashboard.
+### Backend (Render — Docker / Bun)
+1. Deploy the `backend/` directory using `backend/Dockerfile` (or the root `render.yaml` Blueprint) with **Health Check Path** `/api/health`.
+2. Set all `SMTP_*`, `SALES_EMAIL`, `FRONTEND_URL` (`https://real-estate-flame-nine.vercel.app`), and `PORT` (`3001`) environment variables in the hosting dashboard.
+3. On Render's Free tier, outbound ports `465` and `587` are blocked; use an SMTP relay over port **`2525`** (e.g., `SMTP_HOST=smtp-relay.brevo.com`, `SMTP_PORT=2525`, `SMTP_SECURE=false`, and `SMTP_FROM=<verified-sender-email>`).
 
 ### Frontend (Vercel)
 1. Import the repository into Vercel and set the **Root Directory** to `frontend`.
