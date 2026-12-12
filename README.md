@@ -2,6 +2,10 @@
 
 **Tagline:** *Elevated Living. Redefined.*
 
+- **Live Website:** https://real-estate-flame-nine.vercel.app
+- **Live Backend API:** https://aurelle-residences-backend.onrender.com
+- **Repository:** https://github.com/atishay219/Real-Estate
+
 Aurelle Residences is a single-project luxury property marketing showcase built with Next.js, React Three Fiber, Three.js, and a Bun + Elysia SMTP backend. Visitors can explore a procedural twin-tower 3D development, select individual floors with live 3D geometry highlighting, inspect interactive 3D cutaway floor layouts, review architectural SVG apartment plans, navigate genuine 360-degree equirectangular room panoramas, and submit private viewing inquiries backed by real SMTP email delivery.
 
 ---
