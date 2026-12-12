@@ -6,6 +6,7 @@ export interface EnvConfig {
   smtpSecure: boolean;
   smtpUser: string;
   smtpPass: string;
+  smtpFrom: string;
   salesEmail: string;
 }
 
@@ -13,6 +14,7 @@ export function getEnvConfig(): EnvConfig {
   const port = Number(process.env.PORT ?? 3001);
   const smtpPort = Number(process.env.SMTP_PORT ?? 465);
   const smtpSecure = (process.env.SMTP_SECURE ?? "true").toLowerCase() === "true";
+  const smtpUser = process.env.SMTP_USER ?? "";
 
   return {
     port: Number.isFinite(port) ? port : 3001,
@@ -20,9 +22,10 @@ export function getEnvConfig(): EnvConfig {
     smtpHost: process.env.SMTP_HOST ?? "smtp.gmail.com",
     smtpPort: Number.isFinite(smtpPort) ? smtpPort : 465,
     smtpSecure,
-    smtpUser: process.env.SMTP_USER ?? "",
+    smtpUser,
     smtpPass: process.env.SMTP_PASS ?? "",
-    salesEmail: process.env.SALES_EMAIL ?? process.env.SMTP_USER ?? "",
+    smtpFrom: process.env.SMTP_FROM ?? smtpUser,
+    salesEmail: process.env.SALES_EMAIL ?? smtpUser,
   };
 }
 

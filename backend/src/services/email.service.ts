@@ -47,7 +47,7 @@ export async function sendBookingEmails(
   const htmlMessage = escapeHtml(payload.message.trim()).replace(/\n/g, "<br/>");
 
   await transporter.sendMail({
-    from: `"Aurelle Residences Showcase" <${config.smtpUser}>`,
+    from: `"Aurelle Residences Showcase" <${config.smtpFrom}>`,
     to: config.salesEmail,
     replyTo: safeEmail,
     subject: `New Viewing Inquiry: ${safeApartment} — ${safeName}`,
@@ -89,7 +89,7 @@ export async function sendBookingEmails(
   let visitorSent = false;
   try {
     await transporter.sendMail({
-      from: `"Aurelle Residences Concierge" <${config.smtpUser}>`,
+      from: `"Aurelle Residences Concierge" <${config.smtpFrom}>`,
       to: safeEmail,
       subject: "We Have Received Your Viewing Inquiry — Aurelle Residences",
       text: [
