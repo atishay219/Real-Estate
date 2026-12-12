@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { ArrowLeft, Calendar, Compass, ZoomIn, ZoomOut } from "lucide-react";
 import { RoomTabs } from "@/components/tour/RoomTabs";
 import { Button } from "@/components/ui/Button";
+import { WebGLErrorBoundary } from "@/components/ui/WebGLErrorBoundary";
 import { TOUR_ROOMS } from "@/data/rooms";
 import { getApartmentById } from "@/data/apartments";
 import { usePropertyStore } from "@/store/propertyStore";
@@ -115,22 +116,24 @@ export function PanoramaViewer() {
             isTransitioning ? "opacity-20" : "opacity-100"
           }`}
         >
-          <Canvas
-            dpr={[1, 2]}
-            camera={{ position: [0, 0, 0.1], fov: 72, near: 0.1, far: 1000 }}
-          >
-            <FovController fov={fov} />
-            <Suspense fallback={null}>
-              <PanoramaSphere panoramaUrl={activeRoom.panoramaUrl} />
-            </Suspense>
-            <OrbitControls
-              enableZoom={false}
-              enablePan={false}
-              enableDamping
-              dampingFactor={0.07}
-              rotateSpeed={-0.45}
-            />
-          </Canvas>
+          <WebGLErrorBoundary title="360° Panorama Paused">
+            <Canvas
+              dpr={[1, 2]}
+              camera={{ position: [0, 0, 0.1], fov: 72, near: 0.1, far: 1000 }}
+            >
+              <FovController fov={fov} />
+              <Suspense fallback={null}>
+                <PanoramaSphere panoramaUrl={activeRoom.panoramaUrl} />
+              </Suspense>
+              <OrbitControls
+                enableZoom={false}
+                enablePan={false}
+                enableDamping
+                dampingFactor={0.07}
+                rotateSpeed={-0.45}
+              />
+            </Canvas>
+          </WebGLErrorBoundary>
         </div>
 
         <div className="pointer-events-none absolute bottom-4 inset-x-4 sm:bottom-6 sm:inset-x-8 flex items-end justify-between gap-3 z-20">

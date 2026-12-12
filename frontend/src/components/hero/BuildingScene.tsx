@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { Moon, RotateCcw, Sun, Sunset } from "lucide-react";
 import { BuildingModel } from "@/components/hero/BuildingModel";
 import { LightingController } from "@/components/hero/LightingController";
+import { WebGLErrorBoundary } from "@/components/ui/WebGLErrorBoundary";
 import { getFloorById } from "@/data/floors";
 import { usePropertyStore } from "@/store/propertyStore";
 import type { LightingMode } from "@/types/property";
@@ -68,27 +69,37 @@ export function BuildingScene() {
 
   return (
     <div className="relative h-full w-full">
-      <Canvas
-        shadows
-        dpr={[1, 2]}
-        camera={{ position: [21, 13, 24], fov: 42, near: 0.5, far: 160 }}
-        gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
+      <WebGLErrorBoundary
+        title="Aurelle 3D Model Paused"
+        description="Your browser paused WebGL rendering. Close extra 3D tabs and retry, or continue exploring floors, SVG plans, and bookings."
       >
-        <LightingController />
-        <BuildingModel />
-        <OrbitControls
-          ref={controlsRef}
-          enableDamping
-          dampingFactor={0.06}
-          enablePan={false}
-          minDistance={12}
-          maxDistance={46}
-          minPolarAngle={0.22}
-          maxPolarAngle={Math.PI / 2.12}
-          target={[0, 7.2, 0]}
-        />
-        <CameraRig controlsRef={controlsRef} />
-      </Canvas>
+        <Canvas
+          shadows
+          dpr={[1, 2]}
+          camera={{ position: [21, 13, 24], fov: 42, near: 0.5, far: 160 }}
+          gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
+          onCreated={({ gl }) => {
+            gl.domElement.addEventListener("webglcontextlost", (e) => {
+              e.preventDefault();
+            });
+          }}
+        >
+          <LightingController />
+          <BuildingModel />
+          <OrbitControls
+            ref={controlsRef}
+            enableDamping
+            dampingFactor={0.06}
+            enablePan={false}
+            minDistance={12}
+            maxDistance={46}
+            minPolarAngle={0.22}
+            maxPolarAngle={Math.PI / 2.12}
+            target={[0, 7.2, 0]}
+          />
+          <CameraRig controlsRef={controlsRef} />
+        </Canvas>
+      </WebGLErrorBoundary>
 
       <div className="absolute top-24 right-3 z-30 flex md:hidden items-center gap-1.5">
         <button
